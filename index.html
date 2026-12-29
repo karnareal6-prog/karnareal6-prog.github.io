@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Priyanshu Sinha — AI/ML Engineer. Python, Machine Learning and Computer Vision. B.Tech student at KIIT University.">
+<link rel="icon" href="data:,">
+<title>Priyanshu Sinha — Portfolio</title>
+<style>
+  :root{
+    --bg:#121212;
+    --bg-alt:#1c1c1c;
+    --text:#f0f0f0;
+    --muted:#b5b5b5;
+    --faint:#9a9a9a;
+    --border:#333333;
+    --border-dark:#4d4d4d;
+    --blue:#7aa5ff;
+    --blue-dark:#a3c0ff;
+    --blue-bg:#1f1f1f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:var(--blue)}
+  a:hover{color:var(--blue-dark)}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .container{max-width:920px;margin:0 auto;padding:0 20px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  /* Nav */
+  header{
+    position:sticky;top:0;z-index:10;
+    background:var(--bg);border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:16px}
+  .nav .name{font-weight:700;font-size:17px;color:var(--text);text-decoration:none;white-space:nowrap}
+  .nav .name:hover{color:var(--text)}
+  nav.links{display:flex;gap:4px;flex-wrap:wrap}
+  nav.links a{
+    color:#dddddd;text-decoration:none;font-size:15px;
+    padding:8px 10px;border-radius:6px;
+  }
+  nav.links a:hover{background:var(--bg-alt);color:var(--text)}
+  .menu-btn{
+    display:none;background:var(--bg-alt);color:var(--text);border:1px solid var(--border-dark);border-radius:6px;
+    padding:8px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:40px;
+  }
+  .mobile-menu{display:none;border-top:1px solid var(--border);padding:8px 0 14px}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:block;padding:10px 4px;color:#eeeeee;text-decoration:none;font-size:16px;border-bottom:1px solid #2b2b2b}
+  .mobile-menu a:last-child{border-bottom:none}
+  @media(max-width:760px){
+    nav.links{display:none}
+    .menu-btn{display:block}
+  }
+
+  /* Hero */
+  .hero{padding:56px 0 48px;border-bottom:1px solid var(--border)}
+  .hero h1{margin:0;font-size:40px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+  .hero .role{margin:10px 0 0;font-size:18px;color:#dddddd;font-weight:600}
+  .hero .summary{margin:16px 0 0;color:var(--muted);max-width:680px}
+  .buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{
+    display:inline-block;padding:10px 20px;border-radius:6px;
+    font-size:15px;font-weight:600;text-decoration:none;min-height:44px;
+  }
+  .btn-primary{background:#2563eb;color:#fff;border:1px solid #2563eb}
+  .btn-primary:hover{background:#1d4ed8;color:#fff}
+  .btn-outline{background:var(--bg);color:#f0f0f0;border:1px solid var(--border-dark)}
+  .btn-outline:hover{background:var(--bg-alt);color:#ffffff}
+  .hero-links{margin-top:20px;font-size:15px;color:var(--faint)}
+  .hero-links a{text-decoration:none;font-weight:600}
+  .hero-links a:hover{text-decoration:underline}
+  .hero-links span{margin:0 8px;color:#555555}
+  @media(max-width:560px){
+    .hero{padding:40px 0 36px}
+    .hero h1{font-size:32px}
+    .hero .role{font-size:16px}
+    .buttons .btn{flex:1;text-align:center}
+  }
+
+  /* Sections */
+  section{padding:44px 0 8px}
+  section h2{
+    margin:0 0 20px;font-size:24px;font-weight:700;
+    padding-bottom:10px;border-bottom:2px solid var(--text);
+    display:inline-block;
+  }
+  section p{color:#dddddd}
+  .muted{color:var(--muted)}
+
+  /* About */
+  .about p{margin:0 0 14px;max-width:760px}
+  .quick-facts{
+    margin-top:22px;background:var(--bg-alt);border:1px solid var(--border);
+    border-radius:8px;padding:18px 20px;
+  }
+  .quick-facts ul{margin:0;padding:0;list-style:none}
+  .quick-facts li{padding:5px 0;font-size:15px;color:#dddddd}
+  .quick-facts strong{color:var(--text)}
+
+  /* Skills */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:18px 36px}
+  .skill-group h3{margin:0 0 6px;font-size:16px;font-weight:700}
+  .skill-group p{margin:0;color:var(--muted);font-size:15px}
+  @media(max-width:640px){.skills{grid-template-columns:1fr}}
+
+  /* Experience */
+  .job{background:#1a1a1a;border:1px solid var(--border);border-radius:8px;padding:24px}
+  .job-head{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+  .job h3{margin:0;font-size:19px;font-weight:700}
+  .job .org{margin:2px 0 0;color:var(--blue);font-weight:600;font-size:15px}
+  .job .dates{margin:2px 0 0;color:var(--faint);font-size:14px;white-space:nowrap}
+  .job ul{margin:16px 0 0;padding-left:20px;color:#dddddd}
+  .job li{margin-bottom:9px}
+  .job li:last-child{margin-bottom:0}
+  .results{
+    margin-top:18px;background:var(--blue-bg);border:1px solid #444444;
+    border-radius:6px;padding:14px 16px;font-size:15px;color:#dddddd;
+  }
+  .results strong{color:#ffffff}
+  @media(max-width:560px){.job{padding:20px 18px}}
+
+  /* Projects */
+  .projects{display:grid;gap:16px}
+  .project{background:#1a1a1a;border:1px solid var(--border);border-radius:8px;padding:22px 24px}
+  .project h3{margin:0;font-size:18px;font-weight:700}
+  .project .tag{margin:4px 0 0;font-size:13px;color:var(--faint);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .project p.desc{margin:10px 0 0;color:var(--muted);font-size:15.5px}
+  .project .tech{margin:14px 0 0;font-size:14px;color:#dddddd}
+  .project .tech strong{font-weight:700}
+  @media(max-width:560px){.project{padding:18px}}
+
+  /* Education */
+  .edu{border-top:1px solid var(--border)}
+  .edu-row{
+    display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;
+    padding:16px 2px;border-bottom:1px solid var(--border);
+  }
+  .edu-row h3{margin:0;font-size:16.5px;font-weight:700}
+  .edu-row p{margin:2px 0 0;color:var(--muted);font-size:15px}
+  .edu-row .right{text-align:right}
+  .edu-row .score{font-weight:700;font-size:16px}
+  .edu-row .years{color:var(--faint);font-size:14px;margin-top:2px}
+  @media(max-width:560px){.edu-row .right{text-align:left}}
+
+  /* Certifications */
+  .certs{margin:0;padding-left:20px;color:#dddddd;columns:2;column-gap:40px}
+  .certs li{margin-bottom:9px;break-inside:avoid}
+  .certs .issuer{color:var(--faint);font-size:14px}
+  @media(max-width:640px){.certs{columns:1}}
+
+  /* Contact */
+  .contact{padding-bottom:56px}
+  .contact p{margin:0 0 14px;max-width:640px;color:var(--muted)}
+  .contact-list{list-style:none;margin:18px 0 0;padding:0}
+  .contact-list li{padding:8px 0;border-bottom:1px solid #2b2b2b;font-size:15.5px}
+  .contact-list li:first-child{border-top:1px solid #2b2b2b}
+  .contact-list .label{display:inline-block;width:90px;font-weight:700;color:var(--text)}
+  .contact-list a{text-decoration:none;word-break:break-all}
+  .contact-list a:hover{text-decoration:underline}
+  .contact .buttons{margin-top:24px}
+
+  footer{
+    border-top:1px solid var(--border);background:var(--bg-alt);
+    padding:22px 0 calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    font-size:14px;color:var(--faint);
+  }
+  .foot{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+  .foot a{color:var(--muted);text-decoration:none}
+  .foot a:hover{color:var(--text);text-decoration:underline}
+  .foot nav{display:flex;gap:18px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="nav">
+      <a class="name" href="#home">Priyanshu Sinha</a>
+      <nav class="links" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <div class="hero">
+    <div class="container">
+      <h1>Hi, I&rsquo;m Priyanshu Sinha</h1>
+      <p class="role">AI/ML Engineer &nbsp;|&nbsp; Python &nbsp;|&nbsp; Machine Learning &nbsp;|&nbsp; Computer Vision</p>
+      <p class="summary">I&rsquo;m a final-year B.Tech student in Electronics and Computer Science at KIIT University (2027 batch). During my internship at MECON Limited, I built computer-vision systems for mining-site safety and vehicle monitoring using YOLOv11, OpenCV and ByteTrack. I also build web apps with React, Node.js and Express.</p>
+      <div class="buttons">
+        <a class="btn btn-primary" href="#projects">View Projects</a>
+        <a class="btn btn-outline" href="Resume_Priyanshu.pdf" download>Download Resume</a>
+      </div>
+      <p class="hero-links">
+        <a href="https://github.com/karnareal6-prog" target="_blank" rel="noopener">GitHub</a><span>|</span><a href="https://www.linkedin.com/in/priyanshusinhalink" target="_blank" rel="noopener">LinkedIn</a><span>|</span><a href="mailto:karnareal6@gmail.com">karnareal6@gmail.com</a>
+      </p>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="container about">
+      <h2>About Me</h2>
+      <p>I am a final-year Electronics and Computer Science student at KIIT University, Bhubaneswar. My main interest is computer vision — training models that can detect and track objects in real time, and then making them work on actual camera feeds, not just test images.</p>
+      <p>At MECON Limited, I worked on PPE safety detection for a mining site. I merged three Roboflow datasets into one dataset of 23,222 images, trained a YOLOv11m model, and built the inference pipeline for images, video and live CCTV. Apart from this, I have built an AI Code Reviewer web app using React, Express and the Gemini API, and I am currently working on a 5-stage pipelined RISC-V processor as my major project.</p>
+      <div class="quick-facts">
+        <ul>
+          <li><strong>Education:</strong> B.Tech, Electronics and Computer Science, KIIT University (2023–2027)</li>
+          <li><strong>Interests:</strong> Computer Vision, Machine Learning, Web Development</li>
+          <li><strong>Email:</strong> <a href="mailto:karnareal6@gmail.com">karnareal6@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill-group">
+          <h3>Programming Languages</h3>
+          <p>Python, Java, JavaScript, SQL</p>
+        </div>
+        <div class="skill-group">
+          <h3>AI / ML</h3>
+          <p>YOLOv11, Ultralytics, Machine Learning, Deep Learning Fundamentals, Object Detection, Multi-Object Tracking, Precision / Recall / mAP</p>
+        </div>
+        <div class="skill-group">
+          <h3>Computer Vision</h3>
+          <p>OpenCV, ByteTrack, BoT-SORT, Roboflow, Real-Time Inference</p>
+        </div>
+        <div class="skill-group">
+          <h3>Data</h3>
+          <p>NumPy, pandas, Data Preprocessing and Transformation, Dataset Cleaning, Label Standardization</p>
+        </div>
+        <div class="skill-group">
+          <h3>App Development</h3>
+          <p>React.js, Node.js, Express.js, LLM API Integration</p>
+        </div>
+        <div class="skill-group">
+          <h3>Core Subjects</h3>
+          <p>Data Structures and Algorithms, OOP, DBMS, Debugging, Software Engineering Fundamentals</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <h2>Experience</h2>
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3>Digital Transformation Intern</h3>
+            <p class="org">MECON Limited, Ranchi</p>
+          </div>
+          <p class="dates">May 2026 – June 2026</p>
+        </div>
+        <ul>
+          <li>Developed two computer-vision systems for mining-site PPE safety and vehicle monitoring using YOLO-based detection and tracking.</li>
+          <li>Merged and standardized three Roboflow datasets into <strong>23,222 images across 9 PPE classes</strong> using a custom Python class-remapping pipeline.</li>
+          <li>Trained a <strong>YOLOv11m</strong> model for PPE detection (results below).</li>
+          <li>Built real-time inference for images, video and live CCTV, using <strong>ByteTrack</strong> IDs and 3-frame violation confirmation to reduce false alarms.</li>
+          <li>Associated PPE with individual workers using bounding-box overlap, so every tracked worker gets a SAFE or VIOLATION status.</li>
+        </ul>
+        <p class="results"><strong>Model results (YOLOv11m):</strong> Precision ~82% &nbsp;·&nbsp; Recall ~73% &nbsp;·&nbsp; mAP@50 ~79% &nbsp;·&nbsp; mAP@50–95 ~56%</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="project">
+          <h3>Mining Site PPE Safety &amp; Vehicle Monitoring</h3>
+          <p class="tag">MECON Internship Project</p>
+          <p class="desc">Two computer-vision systems that run in real time on images, video and live CCTV. The first checks whether workers are wearing helmets and marks each tracked worker as SAFE or VIOLATION. The second counts vehicles and detects boundary crossings. Violations are confirmed over 3 frames so a single bad frame does not raise a false alarm.</p>
+          <p class="tech"><strong>Tech used:</strong> YOLOv11, ByteTrack, OpenCV, Python, Roboflow</p>
+        </article>
+
+        <article class="project">
+          <h3>AI Code Reviewer</h3>
+          <p class="tag">Web App</p>
+          <p class="desc">A web app where you paste your source code and get automated review feedback from an LLM. The React frontend sends the code to backend services, which call the Gemini API and return the review to display in the UI.</p>
+          <p class="tech"><strong>Tech used:</strong> React, Node.js, Express, Gemini API</p>
+        </article>
+
+        <article class="project">
+          <h3>5-Stage Pipelined RV32I RISC-V Processor</h3>
+          <p class="tag">Major Project</p>
+          <p class="desc">Designing a 5-stage pipelined RV32I processor — instruction fetch, decode, execute, memory and write-back. This builds on my earlier minor project, where I made a single-cycle RV32I processor.</p>
+          <p class="tech"><strong>Tech used:</strong> RISC-V RV32I, Computer Architecture</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <h2>Education</h2>
+      <div class="edu">
+        <div class="edu-row">
+          <div>
+            <h3>KIIT University, Bhubaneswar</h3>
+            <p>B.Tech in Electronics and Computer Science</p>
+          </div>
+          <div class="right">
+            <div class="score">CGPA 7.51</div>
+            <div class="years">2023 – 2027</div>
+          </div>
+        </div>
+        <div class="edu-row">
+          <div>
+            <h3>Delhi Public School</h3>
+            <p>Class XII, CBSE</p>
+          </div>
+          <div class="right">
+            <div class="score">81%</div>
+            <div class="years">2023</div>
+          </div>
+        </div>
+        <div class="edu-row">
+          <div>
+            <h3>Delhi Public School</h3>
+            <p>Class X, CBSE</p>
+          </div>
+          <div class="right">
+            <div class="score">89%</div>
+            <div class="years">2021</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="container">
+      <h2>Certifications</h2>
+      <ul class="certs">
+        <li>Generative AI <span class="issuer">— IBM</span></li>
+        <li>Prompt Engineering <span class="issuer">— IBM</span></li>
+        <li>Introduction to Programming Using Python</li>
+        <li>SQL using MySQL and Database Design</li>
+        <li>JavaScript</li>
+        <li>React JS Course</li>
+        <li>Responsive Web Design V8 <span class="issuer">— freeCodeCamp</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <p>I am currently looking for internship and entry-level opportunities in AI/ML, computer vision and software development. Feel free to reach out — email works best.</p>
+      <ul class="contact-list">
+        <li><span class="label">Email</span> <a href="mailto:karnareal6@gmail.com">karnareal6@gmail.com</a></li>
+        <li><span class="label">LinkedIn</span> <a href="https://www.linkedin.com/in/priyanshusinhalink" target="_blank" rel="noopener">linkedin.com/in/priyanshusinhalink</a></li>
+        <li><span class="label">GitHub</span> <a href="https://github.com/karnareal6-prog" target="_blank" rel="noopener">github.com/karnareal6-prog</a></li>
+      </ul>
+      <div class="buttons">
+        <a class="btn btn-primary" href="mailto:karnareal6@gmail.com">Send Email</a>
+        <a class="btn btn-outline" href="Resume_Priyanshu.pdf" download>Download Resume</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <span>© 2026 Priyanshu Sinha</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/karnareal6-prog" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/priyanshusinhalink" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:karnareal6@gmail.com">Email</a>
+      <a href="#home">Back to top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  var btn = document.getElementById('menuBtn');
+  var menu = document.getElementById('mobileMenu');
+  btn.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Close' : 'Menu';
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = 'Menu';
+    }
+  });
+</script>
+</body>
+</html>
